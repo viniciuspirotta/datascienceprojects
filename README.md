@@ -22,6 +22,7 @@ projetos/
     notebooks/    o passo a passo com gráficos
     dados/        dados ou cópia dos dados públicos
     figuras/      gráficos gerados
+tests/       testes com pytest (rodam no GitHub Actions a cada push)
 ```
 
 ## Rodar tudo
@@ -29,6 +30,7 @@ projetos/
 pip install -r requirements.txt
 python projetos/01-inadimplencia-familias/src/analise.py
 python projetos/03-triagem-chamados/src/gerar_dados.py && python projetos/03-triagem-chamados/src/modelo.py
+pytest -q tests   # testes rápidos das funções principais
 ```
 
 ---

@@ -1,8 +1,14 @@
 # Portfólio de dados · Vinicius P. de Souza
 
+[![testes](https://github.com/viniciuspirotta/datascienceprojects/actions/workflows/testes.yml/badge.svg)](https://github.com/viniciuspirotta/datascienceprojects/actions/workflows/testes.yml)
+
 Analista de integrações em transição para análise e ciência de dados. Seis anos em suporte e integrações de sistemas de cobrança; hoje estudo Ciência de Dados na Univesp e concluo a certificação IBM Data Science (Coursera).
 
 Gosto de perguntas ligadas à vida das pessoas: dívida, saúde, atendimento.
+
+![Inadimplência das famílias e Selic com 6 meses de defasagem](projetos/01-inadimplencia-familias/figuras/02_selic_defasada.png)
+
+*Do projeto 01: quando a Selic sobe, a inadimplência das famílias vai atrás uns 6 meses depois.*
 
 ## Projetos
 

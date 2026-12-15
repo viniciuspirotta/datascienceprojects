@@ -1,0 +1,221 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Portfólio de dados · Vinicius</title>
+<meta name="claude:search" content="Portfólio pessoal de ciência e análise de dados em versão beta, com visual independente de impressão risográfica: fundo branco, azul forte e marca-texto. Mostra um gráfico desenhado à mão da inadimplência das famílias brasileiras, uma seção sobre a pessoa, habilidades e cartões e estudos de caso dos projetos com passo a passo, ferramentas, trecho de código e desafios.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Instrument+Serif:ital@0;1&family=Karla:wght@400;600;700&display=swap" rel="stylesheet">
+<style>
+:root{color-scheme:light dark;--bg:light-dark(#fdfdfb,#0f1226);--ink:light-dark(#16161d,#eef0fb);--soft:light-dark(#5b5d6e,#a9aecb);--blue:light-dark(#2340d8,#8fa2ff);--pink:light-dark(#ff4f98,#ff7ab3);--mark:light-dark(#ffe14d,#4a3f00);--line:light-dark(#d9dbe6,#2a2f52);--panel:light-dark(#eef1ff,#171c3a)}
+:root[data-theme=light]{color-scheme:light}:root[data-theme=dark]{color-scheme:dark}
+*{box-sizing:border-box;min-width:0}
+body{margin:0;background:var(--bg);color:var(--ink);font:17px/1.6 Karla,system-ui,sans-serif;overflow-x:clip}
+a{color:var(--blue);text-underline-offset:3px}
+h1,h2,h3{font-family:"Instrument Serif",Georgia,serif;font-weight:400;line-height:1.05;margin:0}
+.wrap{max-width:1180px;margin:0 auto;padding:0 20px}
+header.top{display:flex;justify-content:space-between;align-items:center;gap:12px;padding:18px 0;flex-wrap:wrap}
+.who{font-weight:700}
+.beta{display:inline-block;font-size:13px;font-weight:700;padding:2px 10px;border:1.5px solid var(--ink);border-radius:99px;margin-left:8px;transform:rotate(-3deg)}
+nav{display:flex;gap:18px;flex-wrap:wrap;font-size:15px}
+nav a{color:var(--ink);text-decoration:none;border-bottom:2px solid transparent}
+nav a:hover,nav a:focus-visible{border-color:var(--pink);outline:none}
+.hero{display:grid;grid-template-columns:minmax(0,5fr) minmax(0,7fr);gap:28px;align-items:center;padding:24px 0 48px}
+.hero h1{font-size:clamp(40px,6vw,64px)}
+.hero h1 em{font-style:italic;background:linear-gradient(transparent 58%,var(--mark) 58%)}
+.hero p{color:var(--soft);max-width:34em}
+.chart{background:var(--panel);border-radius:18px;padding:18px 18px 10px;position:relative}
+.chart svg{width:100%;height:340px;display:block}
+.chart small{color:var(--soft);font-size:13px}
+.band{border-top:1.5px solid var(--ink);padding:44px 0}
+.band h2{font-size:clamp(32px,4.4vw,48px);margin-bottom:18px}
+.about{display:grid;grid-template-columns:minmax(0,7fr) minmax(0,5fr);gap:32px}
+.facts{display:grid;gap:10px;align-content:start}
+.fact{display:flex;justify-content:space-between;gap:12px;border-bottom:1px dashed var(--line);padding-bottom:8px}
+.fact b{font-family:"Instrument Serif",serif;font-weight:400;font-size:28px;line-height:1}
+.chips{display:flex;flex-wrap:wrap;gap:8px;list-style:none;padding:0;margin:0}
+.chips li{border:1.5px solid var(--ink);border-radius:99px;padding:4px 12px;font-size:15px}
+.chips li.now{background:var(--ink);color:var(--bg)}
+.cards{display:grid;grid-template-columns:repeat(auto-fit,minmax(280px,1fr));gap:20px}
+.card{border:1.5px solid var(--ink);border-radius:18px;padding:22px;display:flex;flex-direction:column;gap:10px;background:var(--bg)}
+.card.live{background:var(--blue);color:#fff;border-color:var(--blue)}
+.card.live a{color:#fff}
+.card h3{font-size:30px}
+.card .tag{font-size:13px;font-weight:700;align-self:flex-start;padding:2px 10px;border-radius:99px;background:var(--mark);color:#16161d}
+.card.soon{border-style:dashed;color:var(--soft)}
+.card.soon h3{color:var(--ink)}
+.card ul{margin:0;padding-left:18px}
+.card .stack{font-size:14px;opacity:.85;margin-top:auto}
+.big{font-family:"Instrument Serif",serif;font-size:56px;line-height:1}
+.case{border-top:1.5px dashed var(--line);padding:36px 0;display:grid;grid-template-columns:minmax(0,4fr) minmax(0,8fr);gap:32px}
+.case h3{font-size:clamp(30px,3.6vw,42px)}
+.case .lead{color:var(--soft)}
+.case .side .big{color:var(--blue);margin:14px 0 4px}
+.case h4{font-size:15px;font-weight:700;margin:22px 0 6px}
+.steps{list-style:none;padding:0;margin:0;display:grid;gap:8px;counter-reset:s}
+.steps li{counter-increment:s;padding-left:38px;position:relative}
+.steps li::before{content:counter(s);position:absolute;left:0;top:1px;width:26px;height:26px;border-radius:50%;background:var(--mark);color:#16161d;font-weight:700;font-size:14px;display:grid;place-items:center}
+.tools{display:grid;gap:6px}
+.tools div{display:grid;grid-template-columns:9em minmax(0,1fr);gap:10px;border-bottom:1px dashed var(--line);padding-bottom:6px}
+.tools b{font-weight:700}
+.code{position:relative}
+pre{background:#16161d;color:#e8eaff;border-radius:14px;padding:16px;font-size:13.5px;line-height:1.5;margin:0}
+.copy{position:absolute;top:8px;right:8px;background:var(--mark);color:#16161d;border:0;border-radius:99px;padding:6px 14px;font:700 13px Karla,sans-serif;cursor:pointer;min-height:32px}
+.copy:focus-visible{outline:2px solid var(--pink)}
+.case img{width:100%;border-radius:12px;border:1px solid var(--line);margin-top:10px}
+.sowhat{background:var(--panel);border-radius:14px;padding:14px 16px}
+.card .more{font-weight:700;margin-top:4px}
+.card.soon .more{color:var(--ink)}
+@media(max-width:820px){.case{grid-template-columns:minmax(0,1fr)}.tools div{grid-template-columns:minmax(0,1fr)}}
+footer{padding:36px 0 60px;color:var(--soft);font-size:15px;display:flex;justify-content:space-between;flex-wrap:wrap;gap:12px}
+@media(max-width:820px){.hero,.about{grid-template-columns:minmax(0,1fr)}.chart svg{height:260px}}
+@media(prefers-reduced-motion:no-preference){.draw{stroke-dasharray:3000;stroke-dashoffset:3000;animation:d 2.4s ease-out forwards}@keyframes d{to{stroke-dashoffset:0}}}
+</style>
+</head>
+<body>
+<div class="wrap">
+<header class="top">
+  <div><span class="who">Vinicius P. de Souza</span><span class="beta">beta</span></div>
+  <nav><a href="#sobre">Sobre</a><a href="#projetos">Projetos</a><a href="#casos">Como foi feito</a><a href="#ferramentas">Ferramentas</a><a href="#contato">Contato</a></nav>
+</header>
+
+<section class="hero">
+  <div>
+    <h1>Seis anos dentro de sistemas de cobrança. Agora, <em>olhando os dados</em> por trás deles.</h1>
+    <p>Sou analista de integrações em transição para análise e ciência de dados. Gosto de perguntas que têm a ver com a vida das pessoas: dívida, saúde, atendimento.</p>
+  </div>
+  <figure class="chart" aria-label="Gráfico da inadimplência das pessoas físicas no Brasil de 2015 a 2026">
+    <svg id="hero" role="img"></svg>
+    <small>Inadimplência das pessoas físicas, % da carteira de crédito. Fonte: Banco Central (SGS 21084), jan/2015 a out/2026.</small>
+  </figure>
+</section>
+
+<section class="band" id="sobre">
+  <div class="about">
+    <div>
+      <h2>Sobre</h2>
+      <p>Trabalhei de 2019 a 2024 como analista de suporte e hoje sou analista de requisitos e integrações numa plataforma de cobrança em nuvem. No dia a dia eu mapeio dados entre sistemas, leio APIs e arquivos de carga e explico para cliente e time técnico o que os dados estão dizendo.</p>
+      <p>Estudo Ciência de Dados na Univesp e estou concluindo a certificação de Data Science da IBM no Coursera. Procuro estágio ou vaga júnior em dados em São Paulo, no modelo híbrido.</p>
+    </div>
+    <div class="facts">
+      <div class="fact"><span>Suporte e integrações</span><b>6+ anos</b></div>
+      <div class="fact"><span>Ciência de Dados, Univesp</span><b>cursando</b></div>
+      <div class="fact"><span>IBM Data Science, Coursera</span><b>concluindo</b></div>
+      <div class="fact"><span>Inglês</span><b>avançado</b></div>
+    </div>
+  </div>
+</section>
+
+<section class="band" id="projetos">
+  <h2>Projetos</h2>
+  <div class="cards" id="cards"></div>
+</section>
+
+<section class="band" id="casos">
+  <h2>Como foi feito</h2>
+  <p style="color:var(--soft);max-width:40em">Cada projeto com o passo a passo, as ferramentas e o porquê de cada uma, o trecho de código que faz o trabalho pesado e o que deu errado no caminho.</p>
+  <div id="cases"></div>
+</section>
+
+<section class="band" id="ferramentas">
+  <h2>Ferramentas</h2>
+  <ul class="chips" id="chips"></ul>
+  <p style="color:var(--soft);font-size:15px;margin-top:14px">Em destaque: o que já está nos projetos daqui.</p>
+</section>
+
+<footer id="contato">
+  <span>GitHub: a preencher · LinkedIn: a preencher · E-mail: a preencher</span>
+  <span>Versão beta, visível só para mim por enquanto.</span>
+</footer>
+</div>
+
+<script>
+{
+const pf=[3.78,3.85,3.71,3.79,3.89,3.70,3.81,3.92,3.99,4.12,4.24,4.27,4.34,4.35,4.30,4.35,4.37,4.10,4.15,4.17,4.23,4.23,4.15,4.00,4.04,4.06,4.06,4.09,4.16,3.91,4.01,3.99,3.93,3.93,3.83,3.58,3.78,3.76,3.70,3.68,3.64,3.52,3.56,3.55,3.47,3.43,3.35,3.30,3.39,3.35,3.41,3.41,3.46,3.40,3.49,3.53,3.60,3.58,3.59,3.56,3.63,3.72,4.00,4.13,4.04,3.67,3.52,3.35,3.19,3.11,3.02,2.89,2.93,2.97,2.92,2.95,3.01,2.91,2.94,2.96,3.01,2.99,3.01,3.05,3.26,3.38,3.45,3.54,3.65,3.57,3.71,3.78,3.80,3.89,3.92,3.94,4.11,4.16,4.11,4.26,4.35,4.25,4.22,4.12,4.00,3.97,3.88,3.75,3.76,3.76,3.71,3.75,3.82,3.71,3.78,3.82,3.83,3.79,3.75,3.63,3.89,3.96,4.03,4.25,4.36,4.41,4.66,4.92,4.89,4.99,5.12,5.12,5.38,5.56,5.39,5.51,5.63,5.43,5.80,6.04,5.99,6.13];
+
+const projetos=[
+ {id:"caso-inadimplencia",s:"live",tag:"pronto",t:"A dívida que chega 6 meses depois",big:"6,13%",
+  d:"A inadimplência das famílias brasileiras chegou ao maior nível desde 2015. Cruzei com a Selic e achei o atraso entre juro alto e conta atrasada.",
+  li:["Pico anterior: 4,37% em 2016","Correlação com a Selic sobe para r = 0,78 com 6 meses de defasagem","Dívida das famílias foi de 37% para 50% da renda"],
+  st:"Python · pandas · matplotlib · API do Banco Central"},
+ {id:"caso-triagem",s:"",tag:"pronto",t:"Triagem automática de chamados",big:"85%",
+  d:"Um modelo de texto sugere o assunto de cada chamado de suporte, para ele cair direto na fila certa. Dados simulados, porque chamados reais têm dados pessoais.",
+  li:["Chutar o assunto mais comum acerta 19%","Palavras que pesam fazem sentido: boleto, remessa, senha","Pior assunto: discador e telefonia"],
+  st:"Python · scikit-learn · TF-IDF"},
+ {id:"caso-desertos",s:"soon",tag:"código pronto, faltam os dados",t:"Desertos de saúde em SP",
+  d:"Onde há gente demais para poucas unidades básicas de saúde? Mapa por município do estado, cruzando o Censo 2022 com o cadastro de estabelecimentos do SUS.",
+  st:"Python · geopandas · IBGE · CNES/DATASUS"}
+];
+const casos=[
+ {id:"caso-inadimplencia",t:"A dívida que chega 6 meses depois",big:"r = 0,78",bl:"correlação entre inadimplência e a Selic de 6 meses antes",
+  pr:"A inadimplência das famílias está no pior momento da década? E quanto tempo leva para juro alto virar conta atrasada?",
+  da:"API SGS do Banco Central: inadimplência de pessoas físicas (21084), Selic mensal (4189) e endividamento das famílias (29037), de 2015 a 2026.",
+  pa:["Baixo cada série da API do Banco Central; se ela falhar, o código usa uma cópia salva, para o projeto nunca quebrar.","Junto as três séries num DataFrame, alinhadas por mês.","Desloco a Selic de 0 a 24 meses com shift e meço a correlação com a inadimplência em cada defasagem.","Faço gráficos com anotações na própria linha: pico, mínimo e pandemia.","O script escreve os resultados sozinho, para texto e gráfico nunca ficarem diferentes."],
+  fe:[["pandas","juntar séries por data e calcular shift e correlação em poucas linhas"],["matplotlib","controle total do visual e das anotações"],["API do Banco Central","dado oficial e atualizado, sem baixar planilha na mão"],["Jupyter","quem avalia lê o raciocínio junto com o código"]],
+  co:`def melhor_defasagem(df, max_lag=24):
+    base = df[["inadimplencia_pf", "selic"]].dropna()
+    return pd.Series({k: base["inadimplencia_pf"].corr(base["selic"].shift(k))
+                      for k in range(max_lag + 1)})`,
+  de:["As séries terminam em meses diferentes; comparo só os meses que existem nas duas.","A API às vezes cai; guardar uma cópia deixa o projeto reproduzível."],
+  sw:"Para uma empresa de cobrança, é um aviso antecipado: quando a Selic sobe, dá para esperar mais atrasos uns 6 meses depois e preparar equipe e campanhas de renegociação.",
+  img:"img/inad-selic.png",alt:"Gráfico da inadimplência das pessoas físicas junto com a Selic de 6 meses antes"},
+ {id:"caso-triagem",t:"Triagem automática de chamados",big:"85% × 19%",bl:"acerto do modelo contra chutar sempre o assunto mais comum",
+  pr:"Dá para mandar cada chamado de suporte para a fila certa só pelo texto que o cliente escreveu?",
+  da:"3.000 chamados simulados de uma plataforma de cobrança fictícia, em 6 assuntos, com ruído de propósito: erros de digitação, chamados mistos e 8% de rótulos trocados.",
+  pa:["Gero os chamados com uma semente fixa, para os dados serem sempre os mesmos.","Separo 75% para treino e 25% para teste, mantendo a proporção de cada assunto.","Transformo o texto em números com TF-IDF, usando palavras e pares de palavras.","Treino uma Regressão Logística dentro de um Pipeline do scikit-learn.","Avalio com acurácia, F1 macro, matriz de confusão e as palavras que mais pesam."],
+  fe:[["scikit-learn","padrão de mercado para machine learning clássico, rápido e explicável"],["TF-IDF","dá peso às palavras que distinguem um assunto dos outros"],["Regressão Logística","treina em segundos e mostra quais palavras decidem"],["DummyClassifier","sem uma base de comparação, 85% não diz nada"]],
+  co:`modelo = make_pipeline(
+    TfidfVectorizer(ngram_range=(1, 2), min_df=2,
+                    sublinear_tf=True, stop_words=STOP),
+    LogisticRegression(max_iter=2000),
+)
+modelo.fit(X_treino, y_treino)`,
+  de:["A primeira versão acertava 89%, mas as palavras mais fortes eram “em”, “das” e “urgente”. Tirei as palavras vazias do português: caiu para 85%, mas o modelo passou a usar o que importa.","Dados perfeitos dariam 100% e não ensinariam nada, por isso o ruído."],
+  sw:"Numa central com centenas de chamados por dia, o modelo sugere a fila na chegada e a pessoa da triagem só confere os casos em que ele está inseguro.",
+  img:"img/triagem-matriz.png",alt:"Matriz de confusão do modelo de triagem de chamados"},
+ {id:"caso-desertos",t:"Desertos de saúde em SP",big:"em breve",bl:"o código está pronto e testado; os números saem quando rodar com o arquivo do CNES",
+  pr:"Em quais municípios paulistas há mais gente para cada Unidade Básica de Saúde, e quantas pessoas moram nesses desertos?",
+  da:"Censo 2022 do IBGE (API de agregados), cadastro de estabelecimentos do SUS (CNES, no OpenDataSUS) e malha municipal do IBGE.",
+  pa:["Busco a população de cada município na API do IBGE.","Leio o CSV do CNES, acho sozinho as colunas certas, filtro SP e conto as UBS.","Junto as duas fontes: o CNES usa o código do município com 6 dígitos e o IBGE com 7.","Calculo habitantes por UBS e marco como deserto os 10% piores e os municípios sem UBS.","Pinto o mapa com geopandas."],
+  fe:[["pandas","agrupar centenas de milhares de linhas do CNES em segundos"],["geopandas","junta tabela e mapa com o mesmo merge do pandas"],["APIs do IBGE","população e malha oficiais, sem baixar arquivo na mão"],["Google Colab","quem avalia roda no navegador, sem instalar nada"]],
+  co:`df = pop.merge(ubs, on="cod6", how="left").fillna({"ubs": 0})
+df["hab_por_ubs"] = df["populacao"] / df["ubs"].where(df["ubs"] > 0)
+corte = df["hab_por_ubs"].quantile(.9)
+df["deserto"] = (df["ubs"] == 0) | (df["hab_por_ubs"] >= corte)`,
+  de:["Códigos de município diferentes entre IBGE e CNES.","Município sem UBS daria divisão por zero; vira deserto direto.","Testei o código com uma base de mentira, no mesmo formato, antes dos dados reais."],
+  sw:"O ranking aponta onde uma nova UBS ou equipe de saúde da família atenderia mais gente sem cobertura próxima."}
+];
+const ferr=[["Python",1],["pandas",1],["matplotlib",1],["APIs REST e JSON",1],["scikit-learn",1],["SQL",0],["geopandas",0],["Mapeamento de dados (de-para)",0],["Integrações SOAP",0],["Excel",0],["Git",0]];
+
+const esc=s=>String(s).replace(/[&<>"']/g,c=>({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[c]));
+document.getElementById("cards").innerHTML=projetos.map(p=>`<article class="card ${p.s}"><span class="tag">${esc(p.tag)}</span><h3>${esc(p.t)}</h3>${p.big?`<div class="big">${esc(p.big)}</div>`:""}<p>${esc(p.d)}</p>${p.li?`<ul>${p.li.map(x=>`<li>${esc(x)}</li>`).join("")}</ul>`:""}<div class="stack">${esc(p.st)}</div><a class="more" href="#${p.id}">Ver como foi feito</a></article>`).join("");
+document.getElementById("cases").innerHTML=casos.map((c,i)=>`<article class="case" id="${c.id}"><div class="side"><h3>${esc(c.t)}</h3><div class="big">${esc(c.big)}</div><p class="lead">${esc(c.bl)}</p><h4>Problema</h4><p>${esc(c.pr)}</p><h4>Dados</h4><p>${esc(c.da)}</p><h4>E daí?</h4><p class="sowhat">${esc(c.sw)}</p></div><div><h4>Passo a passo</h4><ol class="steps">${c.pa.map(x=>`<li>${esc(x)}</li>`).join("")}</ol><h4>Ferramentas e por quê</h4><div class="tools">${c.fe.map(([a,b])=>`<div><b>${esc(a)}</b><span>${esc(b)}</span></div>`).join("")}</div><h4>O trecho principal</h4><div class="code"><button class="copy" type="button" data-i="${i}">Copiar</button><pre><code>${esc(c.co)}</code></pre></div><h4>O que deu errado no caminho</h4><ul>${c.de.map(x=>`<li>${esc(x)}</li>`).join("")}</ul>${c.img?`<img src="${c.img}" alt="${esc(c.alt)}" loading="lazy">`:""}</div></article>`).join("");
+document.getElementById("cases").addEventListener("click",async e=>{const b=e.target.closest(".copy");if(!b)return;try{await navigator.clipboard.writeText(casos[b.dataset.i].co);b.textContent="Copiado"}catch{b.textContent="Selecione e copie"}setTimeout(()=>b.textContent="Copiar",1800)});
+document.getElementById("chips").innerHTML=ferr.map(([n,a])=>`<li class="${a?"now":""}">${esc(n)}</li>`).join("");
+
+const svg=document.getElementById("hero");
+function draw(){
+  const w=svg.clientWidth,h=svg.clientHeight,pad={l:34,r:16,t:30,b:26};
+  const min=2.6,max=6.5,x=i=>pad.l+i*(w-pad.l-pad.r)/(pf.length-1),y=v=>pad.t+(max-v)*(h-pad.t-pad.b)/(max-min);
+  const css=getComputedStyle(document.documentElement),ink=css.getPropertyValue("--ink"),blue=css.getPropertyValue("--blue"),pink=css.getPropertyValue("--pink"),soft=css.getPropertyValue("--soft");
+  const path=pf.map((v,i)=>(i?"L":"M")+x(i).toFixed(1)+" "+y(v).toFixed(1)).join(" ");
+  const ticks=[3,4,5,6].map(v=>`<line x1="${pad.l}" x2="${w-pad.r}" y1="${y(v)}" y2="${y(v)}" stroke="${soft}" stroke-opacity=".25" stroke-dasharray="2 5"/><text x="0" y="${y(v)+4}" font-size="12" fill="${soft}">${v}%</text>`).join("");
+  const anos=[2016,2018,2020,2022,2024,2026].map(a=>{const i=(a-2015)*12;return `<text x="${x(i)}" y="${h-6}" font-size="12" fill="${soft}" text-anchor="middle">${a}</text>`}).join("");
+  const li=pf.length-1,low=71;
+  const label=w<460?"6,13%":"6,13%: o maior desde 2015";
+  svg.innerHTML=`<defs><filter id="rough"><feTurbulence type="fractalNoise" baseFrequency=".035" numOctaves="2" seed="4"/><feDisplacementMap in="SourceGraphic" scale="2.6"/></filter></defs>${ticks}${anos}
+  <rect x="${x(62)}" y="${pad.t}" width="${x(83)-x(62)}" height="${h-pad.t-pad.b}" fill="${blue}" opacity=".07"/>
+  <text x="${x(63)}" y="${pad.t+14}" font-size="12" fill="${soft}">pandemia</text>
+  <path class="draw" d="${path}" fill="none" stroke="${blue}" stroke-width="3.2" stroke-linecap="round" stroke-linejoin="round" filter="url(#rough)"/>
+  <circle cx="${x(li)}" cy="${y(pf[li])}" r="7" fill="${pink}"/>
+  <text x="${x(li)-12}" y="${y(pf[li])-14}" font-size="15" font-weight="700" fill="${ink}" text-anchor="end">${label}</text>
+  <circle cx="${x(low)}" cy="${y(pf[low])}" r="5" fill="none" stroke="${ink}" stroke-width="1.5"/>
+  <text x="${x(low)}" y="${y(pf[low])+22}" font-size="12" fill="${ink}" text-anchor="middle">2,89% em dez/2020</text>`;
+}
+const ro=new ResizeObserver(draw);ro.observe(svg);
+new MutationObserver(draw).observe(document.documentElement,{attributes:true,attributeFilter:["data-theme"]});
+}
+</script>
+</body>
+</html>

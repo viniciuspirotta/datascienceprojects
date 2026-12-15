@@ -1,0 +1,5 @@
+__pycache__/
+.ipynb_checkpoints/
+*.pyc
+projetos/02-desertos-saude-sp/dados/cnes_estabelecimentos.csv
+projetos/02-desertos-saude-sp/dados/*.json

@@ -4,6 +4,7 @@ Baixa as séries do Banco Central (API SGS). Se a API não responder,
 usa a cópia salva em ../dados. Gera figuras em ../figuras e um resumo
 com os números principais em ../resultados.md.
 """
+import re
 from pathlib import Path
 import json
 import urllib.request
@@ -128,7 +129,8 @@ def resumo(df: pd.DataFrame, corr: pd.Series, origem: str) -> str:
         f"contra {end.loc['2017'].min():.1f}% no fim de 2017.",
         "", "Correlação não é causa: o resultado mostra um padrão, não prova que a Selic sozinha explica a inadimplência.",
     ]
-    return "\n".join(linhas) + "\n"
+    texto = "\n".join(linhas) + "\n"
+    return re.sub(r"(\d)\.(\d)", r"\1,\2", texto)  # decimal com vírgula
 
 
 if __name__ == "__main__":

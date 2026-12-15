@@ -10,6 +10,7 @@ Fontes:
   (https://opendatasus.saude.gov.br/dataset/cnes-cadastro-nacional-de-estabelecimentos-de-saude).
   Baixe, descompacte e salve em dados/ com o nome cnes_estabelecimentos.csv.
 """
+import re
 from pathlib import Path
 import json
 import urllib.request
@@ -128,7 +129,8 @@ def resumo(df: pd.DataFrame) -> str:
               f"onde moram {fmt(d['populacao'].sum())} pessoas ({d['populacao'].sum() / df['populacao'].sum():.0%} do estado).",
               f"- Municípios sem nenhuma UBS cadastrada: {int((df['ubs'] == 0).sum())}.",
               "", "Contar UBS não mede tamanho, equipes nem horário de cada unidade. É um primeiro retrato."]
-    return "\n".join(linhas) + "\n"
+    texto = "\n".join(linhas) + "\n"
+    return re.sub(r"(\d)\.(\d)", r"\1,\2", texto)  # decimal com vírgula
 
 
 if __name__ == "__main__":

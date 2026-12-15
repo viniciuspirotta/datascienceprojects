@@ -3,6 +3,7 @@
 Compara um modelo base (chutar sempre a categoria mais comum) com
 TF-IDF + Regressão Logística. Gera figuras e resultados.md.
 """
+import re
 from pathlib import Path
 
 import numpy as np
@@ -86,7 +87,8 @@ def resumo(base, modelo, X_te, y_te, df) -> str:
               "- Lembrete: ~8% dos rótulos foram trocados de propósito, então 100% não é possível nem desejável.",
               "", "Palavras que mais puxam cada assunto:"]
     linhas += [f"- {c}: {', '.join(p)}" for c, p in chaves.items()]
-    return "\n".join(linhas) + "\n"
+    texto = "\n".join(linhas) + "\n"
+    return re.sub(r"(\d)\.(\d)", r"\1,\2", texto)  # decimal com vírgula
 
 
 if __name__ == "__main__":

@@ -1,6 +1,6 @@
 # Desertos de atenção básica no estado de São Paulo
 
-[![Abrir no Colab](https://colab.research.google.com/assets/colab-badge.svg)](https://colab.research.google.com/github/viniciuspirotta/portfolio-dados/blob/main/projetos/02-desertos-saude-sp/notebooks/desertos_saude_sp.ipynb)
+[![Abrir no Colab](https://colab.research.google.com/assets/colab-badge.svg)](https://colab.research.google.com/github/viniciuspirotta/datascienceprojects/blob/main/projetos/02-desertos-saude-sp/notebooks/desertos_saude_sp.ipynb)
 
 > Onde há gente demais para poucas Unidades Básicas de Saúde? Um mapa por município cruzando o Censo 2022 com o cadastro de estabelecimentos do SUS.
 

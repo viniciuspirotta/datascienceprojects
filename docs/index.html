@@ -4,7 +4,6 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1">
 <title>Portfólio de dados · Vinicius</title>
-<meta name="claude:search" content="Portfólio pessoal de ciência e análise de dados em versão beta, com visual independente de impressão risográfica: fundo branco, azul forte e marca-texto. Mostra um gráfico desenhado à mão da inadimplência das famílias brasileiras, uma seção sobre a pessoa, habilidades e cartões e estudos de caso dos projetos com passo a passo, ferramentas, trecho de código e desafios.">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link href="https://fonts.googleapis.com/css2?family=Instrument+Serif:ital@0;1&family=Karla:wght@400;600;700&display=swap" rel="stylesheet">
 <style>
@@ -17,7 +16,6 @@ h1,h2,h3{font-family:"Instrument Serif",Georgia,serif;font-weight:400;line-heigh
 .wrap{max-width:1180px;margin:0 auto;padding:0 20px}
 header.top{display:flex;justify-content:space-between;align-items:center;gap:12px;padding:18px 0;flex-wrap:wrap}
 .who{font-weight:700}
-.beta{display:inline-block;font-size:13px;font-weight:700;padding:2px 10px;border:1.5px solid var(--ink);border-radius:99px;margin-left:8px;transform:rotate(-3deg)}
 nav{display:flex;gap:18px;flex-wrap:wrap;font-size:15px}
 nav a{color:var(--ink);text-decoration:none;border-bottom:2px solid transparent}
 nav a:hover,nav a:focus-visible{border-color:var(--pink);outline:none}
@@ -76,7 +74,7 @@ footer{padding:36px 0 60px;color:var(--soft);font-size:15px;display:flex;justify
 <body>
 <div class="wrap">
 <header class="top">
-  <div><span class="who">Vinicius P. de Souza</span><span class="beta">beta</span></div>
+  <div><span class="who">Vinicius P. de Souza</span></div>
   <nav><a href="#sobre">Sobre</a><a href="#projetos">Projetos</a><a href="#casos">Como foi feito</a><a href="#ferramentas">Ferramentas</a><a href="#contato">Contato</a></nav>
 </header>
 
@@ -125,8 +123,8 @@ footer{padding:36px 0 60px;color:var(--soft);font-size:15px;display:flex;justify
 </section>
 
 <footer id="contato">
-  <span>GitHub: a preencher · LinkedIn: a preencher · E-mail: a preencher</span>
-  <span>Versão beta, visível só para mim por enquanto.</span>
+  <span>Código de tudo no <a href="https://github.com/viniciuspirotta/datascienceprojects">GitHub</a>.</span>
+  <span>Dados públicos do Banco Central e do IBGE; chamados do projeto 03 são sintéticos.</span>
 </footer>
 </div>
 
@@ -135,15 +133,15 @@ footer{padding:36px 0 60px;color:var(--soft);font-size:15px;display:flex;justify
 const pf=[3.78,3.85,3.71,3.79,3.89,3.70,3.81,3.92,3.99,4.12,4.24,4.27,4.34,4.35,4.30,4.35,4.37,4.10,4.15,4.17,4.23,4.23,4.15,4.00,4.04,4.06,4.06,4.09,4.16,3.91,4.01,3.99,3.93,3.93,3.83,3.58,3.78,3.76,3.70,3.68,3.64,3.52,3.56,3.55,3.47,3.43,3.35,3.30,3.39,3.35,3.41,3.41,3.46,3.40,3.49,3.53,3.60,3.58,3.59,3.56,3.63,3.72,4.00,4.13,4.04,3.67,3.52,3.35,3.19,3.11,3.02,2.89,2.93,2.97,2.92,2.95,3.01,2.91,2.94,2.96,3.01,2.99,3.01,3.05,3.26,3.38,3.45,3.54,3.65,3.57,3.71,3.78,3.80,3.89,3.92,3.94,4.11,4.16,4.11,4.26,4.35,4.25,4.22,4.12,4.00,3.97,3.88,3.75,3.76,3.76,3.71,3.75,3.82,3.71,3.78,3.82,3.83,3.79,3.75,3.63,3.89,3.96,4.03,4.25,4.36,4.41,4.66,4.92,4.89,4.99,5.12,5.12,5.38,5.56,5.39,5.51,5.63,5.43,5.80,6.04,5.99,6.13];
 
 const projetos=[
- {id:"caso-inadimplencia",s:"live",tag:"pronto",t:"A dívida que chega 6 meses depois",big:"6,13%",
+ {id:"caso-inadimplencia",git:"https://github.com/viniciuspirotta/datascienceprojects/tree/main/projetos/01-inadimplencia-familias",s:"live",tag:"pronto",t:"A dívida que chega 6 meses depois",big:"6,13%",
   d:"A inadimplência das famílias brasileiras chegou ao maior nível desde 2015. Cruzei com a Selic e achei o atraso entre juro alto e conta atrasada.",
   li:["Pico anterior: 4,37% em 2016","Correlação com a Selic sobe para r = 0,78 com 6 meses de defasagem","Dívida das famílias foi de 37% para 50% da renda"],
   st:"Python · pandas · matplotlib · API do Banco Central"},
- {id:"caso-triagem",s:"",tag:"pronto",t:"Triagem automática de chamados",big:"85%",
+ {id:"caso-triagem",git:"https://github.com/viniciuspirotta/datascienceprojects/tree/main/projetos/03-triagem-chamados",s:"",tag:"pronto",t:"Triagem automática de chamados",big:"85%",
   d:"Um modelo de texto sugere o assunto de cada chamado de suporte, para ele cair direto na fila certa. Dados simulados, porque chamados reais têm dados pessoais.",
   li:["Chutar o assunto mais comum acerta 19%","Palavras que pesam fazem sentido: boleto, remessa, senha","Pior assunto: discador e telefonia"],
   st:"Python · scikit-learn · TF-IDF"},
- {id:"caso-desertos",s:"soon",tag:"código pronto, faltam os dados",t:"Desertos de saúde em SP",
+ {id:"caso-desertos",git:"https://github.com/viniciuspirotta/datascienceprojects/tree/main/projetos/02-desertos-saude-sp",s:"soon",tag:"código pronto, faltam os dados",t:"Desertos de saúde em SP",
   d:"Onde há gente demais para poucas unidades básicas de saúde? Mapa por município do estado, cruzando o Censo 2022 com o cadastro de estabelecimentos do SUS.",
   st:"Python · geopandas · IBGE · CNES/DATASUS"}
 ];
@@ -189,7 +187,7 @@ df["deserto"] = (df["ubs"] == 0) | (df["hab_por_ubs"] >= corte)`,
 const ferr=[["Python",1],["pandas",1],["matplotlib",1],["APIs REST e JSON",1],["scikit-learn",1],["SQL",0],["geopandas",0],["Mapeamento de dados (de-para)",0],["Integrações SOAP",0],["Excel",0],["Git",0]];
 
 const esc=s=>String(s).replace(/[&<>"']/g,c=>({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[c]));
-document.getElementById("cards").innerHTML=projetos.map(p=>`<article class="card ${p.s}"><span class="tag">${esc(p.tag)}</span><h3>${esc(p.t)}</h3>${p.big?`<div class="big">${esc(p.big)}</div>`:""}<p>${esc(p.d)}</p>${p.li?`<ul>${p.li.map(x=>`<li>${esc(x)}</li>`).join("")}</ul>`:""}<div class="stack">${esc(p.st)}</div><a class="more" href="#${p.id}">Ver como foi feito</a></article>`).join("");
+document.getElementById("cards").innerHTML=projetos.map(p=>`<article class="card ${p.s}"><span class="tag">${esc(p.tag)}</span><h3>${esc(p.t)}</h3>${p.big?`<div class="big">${esc(p.big)}</div>`:""}<p>${esc(p.d)}</p>${p.li?`<ul>${p.li.map(x=>`<li>${esc(x)}</li>`).join("")}</ul>`:""}<div class="stack">${esc(p.st)}</div><a class="more" href="#${p.id}">Ver como foi feito</a> · <a class="more" href="${p.git}">Ver o código</a></article>`).join("");
 document.getElementById("cases").innerHTML=casos.map((c,i)=>`<article class="case" id="${c.id}"><div class="side"><h3>${esc(c.t)}</h3><div class="big">${esc(c.big)}</div><p class="lead">${esc(c.bl)}</p><h4>Problema</h4><p>${esc(c.pr)}</p><h4>Dados</h4><p>${esc(c.da)}</p><h4>E daí?</h4><p class="sowhat">${esc(c.sw)}</p></div><div><h4>Passo a passo</h4><ol class="steps">${c.pa.map(x=>`<li>${esc(x)}</li>`).join("")}</ol><h4>Ferramentas e por quê</h4><div class="tools">${c.fe.map(([a,b])=>`<div><b>${esc(a)}</b><span>${esc(b)}</span></div>`).join("")}</div><h4>O trecho principal</h4><div class="code"><button class="copy" type="button" data-i="${i}">Copiar</button><pre><code>${esc(c.co)}</code></pre></div><h4>O que deu errado no caminho</h4><ul>${c.de.map(x=>`<li>${esc(x)}</li>`).join("")}</ul>${c.img?`<img src="${c.img}" alt="${esc(c.alt)}" loading="lazy">`:""}</div></article>`).join("");
 document.getElementById("cases").addEventListener("click",async e=>{const b=e.target.closest(".copy");if(!b)return;try{await navigator.clipboard.writeText(casos[b.dataset.i].co);b.textContent="Copiado"}catch{b.textContent="Selecione e copie"}setTimeout(()=>b.textContent="Copiar",1800)});
 document.getElementById("chips").innerHTML=ferr.map(([n,a])=>`<li class="${a?"now":""}">${esc(n)}</li>`).join("");

@@ -1,6 +1,6 @@
 # Inadimplência das famílias brasileiras (2015–2026)
 
-[![Abrir no Colab](https://colab.research.google.com/assets/colab-badge.svg)](https://colab.research.google.com/github/viniciuspirotta/portfolio-dados/blob/main/projetos/01-inadimplencia-familias/notebooks/inadimplencia_familias.ipynb)
+[![Abrir no Colab](https://colab.research.google.com/assets/colab-badge.svg)](https://colab.research.google.com/github/viniciuspirotta/datascienceprojects/blob/main/projetos/01-inadimplencia-familias/notebooks/inadimplencia_familias.ipynb)
 
 > A inadimplência das pessoas físicas chegou a **6,13%** em outubro de 2026, o maior nível desde 2015. E ela segue a Selic com cerca de **6 meses de atraso**.
 

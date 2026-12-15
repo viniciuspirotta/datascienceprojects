@@ -1,6 +1,6 @@
 # Triagem automática de chamados de suporte
 
-[![Abrir no Colab](https://colab.research.google.com/assets/colab-badge.svg)](https://colab.research.google.com/github/viniciuspirotta/portfolio-dados/blob/main/projetos/03-triagem-chamados/notebooks/triagem_chamados.ipynb)
+[![Abrir no Colab](https://colab.research.google.com/assets/colab-badge.svg)](https://colab.research.google.com/github/viniciuspirotta/datascienceprojects/blob/main/projetos/03-triagem-chamados/notebooks/triagem_chamados.ipynb)
 
 > Um modelo simples de texto acerta o assunto de **85%** dos chamados só pelo que o cliente escreveu. Chutar o assunto mais comum acerta 19%.
 
